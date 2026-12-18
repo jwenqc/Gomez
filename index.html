@@ -176,7 +176,7 @@ button.lk{border:0}
 <script>
 const CW=180,CH=96,G=10,HG=14,VG=64,PAD=40,ROOTGAP=80;
 const $=id=>document.getElementById(id);
-const API='PASTE_YOUR_WEB_APP_URL_HERE'; // <- paste your Apps Script web app URL here (it ends in /exec)
+const API='https://script.google.com/macros/s/AKfycby9i4BerD4fhFlwwopg7K1EWzH5W6-5P5vnRLDI3m8s7Crl8EIrxjIGn_7V--gbD3GUZQ/exec'; // <- paste your Apps Script web app URL here (it ends in /exec)
 const GAS=!/^PASTE/.test(API);
 const call=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error);return j.data});
 const gs={run:{withSuccessHandler:ok=>({withFailureHandler:bad=>{const r=b=>call(b).then(ok,bad);return{applyChanges:(ch,c)=>r({action:'apply',changes:ch,code:c}),getData:c=>r({action:'data',code:c})}}})}};
